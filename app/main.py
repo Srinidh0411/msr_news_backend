@@ -11,6 +11,13 @@ from app.modules.users.router import router as users_router
 from app.modules.mock.routes import router as mock_router
 from app.modules.reporters.router import router as reporter_router
 
+from app.modules.news.router import router as news_router
+from app.modules.news import models as news_models
+from app.modules.categories import models as category_models
+from app.modules.categories.router import router as categories_router
+
+
+
 app = FastAPI(
     title="MSR News Backend",
     description="MSR Telugu News Backend API",
@@ -25,3 +32,5 @@ app.include_router(locations_router)
 app.include_router(users_router)
 app.include_router(mock_router)
 app.include_router(reporter_router)
+app.include_router(news_router)
+app.include_router(categories_router)
