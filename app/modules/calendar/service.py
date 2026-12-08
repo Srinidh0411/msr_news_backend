@@ -1,22 +1,25 @@
 
 from datetime import datetime
+from uuid import UUID
 
 from fastapi import HTTPException
 
 from app.modules.calendar import mock_store
-from app.modules.news import mock_store as news_store
+from app.modules.news.models import NewsStatus
+from app.modules.news.repository import NewsRepository
 
 
 # -----------------------------
 # News Publishing Calendar
 # -----------------------------
 
-def create_news_schedule(news_id: int, scheduled_for: datetime):
+def create_news_schedule(
+    news_id: UUID,
+    scheduled_for: datetime,
+    repository: NewsRepository
+):
     # Check whether news exists
-    news = next(
-        (item for item in news_store.news_data if item["id"] == news_id),
-        None
-    )
+    news = repository.get_by_id(news_id)
 
     if not news:
         raise HTTPException(
@@ -60,7 +63,10 @@ def get_news_schedules():
     )
 
 
-def update_news_schedule(news_id: int, scheduled_for: datetime):
+def update_news_schedule(
+    news_id: UUID,
+    scheduled_for: datetime
+):
     schedule = next(
         (
             item for item in mock_store.news_schedules
@@ -87,7 +93,7 @@ def update_news_schedule(news_id: int, scheduled_for: datetime):
     return schedule
 
 
-def cancel_news_schedule(news_id: int):
+def cancel_news_schedule(news_id: UUID):
     schedule = next(
         (
             item for item in mock_store.news_schedules

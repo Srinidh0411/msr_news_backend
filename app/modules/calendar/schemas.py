@@ -5,10 +5,13 @@ from typing import Optional, List
 from pydantic import BaseModel, Field, ConfigDict
 
 
+
+from uuid import UUID
+
 # News Publishing Calendar
 
 class NewsScheduleCreate(BaseModel):
-    news_id: int = Field(..., gt=0)
+    news_id: UUID
     scheduled_for: datetime
 
 
@@ -18,12 +21,13 @@ class NewsScheduleUpdate(BaseModel):
 
 class NewsScheduleResponse(BaseModel):
     id: int
-    news_id: int
+    news_id: UUID
     scheduled_for: datetime
     status: str
     published_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
+
 
 
 # General Calendar Events

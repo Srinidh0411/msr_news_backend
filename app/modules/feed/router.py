@@ -1,6 +1,11 @@
 
-from fastapi import APIRouter
+from uuid import UUID
 
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database.session import get_db
+from app.modules.news.repository import NewsRepository
 from app.modules.feed import service
 
 router = APIRouter(
@@ -10,20 +15,27 @@ router = APIRouter(
 
 
 @router.get("/home")
-def home_feed():
-    return service.get_home_feed()
+def home_feed(db: Session = Depends(get_db)):
+    repository = NewsRepository(db)
+    return service.get_home_feed(repository)
 
 
 @router.get("/local")
-def local_feed(location: str):
-    return service.get_local_feed(location)
+def local_feed(
+    district_id: UUID,
+    db: Session = Depends(get_db)
+):
+    repository = NewsRepository(db)
+    return service.get_local_feed(district_id, repository)
 
 
 @router.get("/breaking")
-def breaking_feed():
-    return service.get_breaking_feed()
+def breaking_feed(db: Session = Depends(get_db)):
+    repository = NewsRepository(db)
+    return service.get_breaking_feed(repository)
 
 
 @router.get("/trending")
-def trending_feed():
-    return service.get_trending_feed()
+def trending_feed(db: Session = Depends(get_db)):
+    repository = NewsRepository(db)
+    return service.get_trending_feed(repository)

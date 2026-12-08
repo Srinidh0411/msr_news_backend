@@ -1,4 +1,3 @@
-
 from sqlalchemy import (
     Column,
     Integer,
@@ -7,6 +6,7 @@ from sqlalchemy import (
     DateTime,
     Boolean,
     ForeignKey,
+    Uuid,
 )
 from sqlalchemy.sql import func
 
@@ -19,11 +19,11 @@ class NewsSchedule(Base):
     id = Column(Integer, primary_key=True, index=True)
 
     news_id = Column(
-        Integer,
+        Uuid(as_uuid=True),
         ForeignKey("news.id", ondelete="CASCADE"),
         nullable=False,
         unique=True,
-        index=True
+        index=True,
     )
 
     scheduled_for = Column(DateTime(timezone=True), nullable=False)
